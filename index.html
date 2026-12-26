@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 21st Birthday, Salma!</title>
+  <style>
+    :root {
+      --bg-deep: #14091e;
+      --bg-mid: #28103a;
+      --rose: #ff7eb6;
+      --gold: #ffd166;
+      --mint: #8ef9d0;
+      --cream: #fff8f3;
+      --text-main: #fff6fa;
+      --text-soft: #f2d9e8;
+      --glass: rgba(255, 248, 252, 0.08);
+      --glass-border: rgba(255, 214, 235, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #36134a 0%, var(--bg-deep) 58%, #0c0512 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .lights-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 12px 18px;
+      pointer-events: none;
+      z-index: 10;
+      background: linear-gradient(to bottom, rgba(14, 6, 22, 0.75), transparent);
+    }
+
+    .bulb {
+      position: relative;
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 45% 45%;
+      animation: twinkle 2.2s infinite ease-in-out alternate;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 3px;
+      width: 6px;
+      height: 6px;
+      background: #444;
+      border-radius: 2px;
+    }
+
+    .bulb::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: -18px;
+      width: 48px;
+      height: 8px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+    }
+
+    .bulb:nth-child(4n+1) {
+      background: var(--rose);
+      box-shadow: 0 0 14px var(--rose);
+      animation-delay: 0s;
+    }
+    .bulb:nth-child(4n+2) {
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
+      animation-delay: 0.4s;
+    }
+    .bulb:nth-child(4n+3) {
+      background: var(--mint);
+      box-shadow: 0 0 14px var(--mint);
+      animation-delay: 0.8s;
+    }
+    .bulb:nth-child(4n) {
+      background: #ff5d8f;
+      box-shadow: 0 0 14px #ff5d8f;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 76px 20px 80px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 22px 48px;
+      background: linear-gradient(145deg, rgba(255, 126, 182, 0.14), rgba(255, 209, 102, 0.08));
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.16);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.15;
+      background: linear-gradient(90deg, #fff8f3, var(--rose), var(--gold), var(--mint));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.22rem);
+      color: var(--text-soft);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), #ff5983);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(255, 126, 182, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(255, 126, 182, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cream);
+      border: 1px solid var(--glass-border);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 56px 0 24px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+    }
+
+    .card-box {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .letter-text p {
+      margin-bottom: 16px;
