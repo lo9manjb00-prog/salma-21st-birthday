@@ -201,9 +201,9 @@
 
     .countdown-box {
       display: grid;
-      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      grid-template-columns: repeat(3, minmax(76px, 1fr));
       gap: 10px;
-      max-width: 480px;
+      max-width: 400px;
       margin: 0 auto 12px;
     }
 
@@ -333,7 +333,7 @@
       margin-bottom: 0;
     }
 
-    /* عرض الصور بشكل أفقى / شبكة متجاوبة */
+    /* عرض الصور بشكل أفقي / شبكة متعددة الأعمدة */
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -348,15 +348,40 @@
       overflow: hidden;
       backdrop-filter: blur(8px);
       cursor: pointer;
+      opacity: 0;
+      transform: translateY(22px) scale(0.95);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       display: flex;
       flex-direction: column;
     }
 
+    .revealed-content.open .photo-card {
+      animation: photoPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .revealed-content.open .photo-card:nth-child(1) { animation-delay: 0.06s; }
+    .revealed-content.open .photo-card:nth-child(2) { animation-delay: 0.14s; }
+    .revealed-content.open .photo-card:nth-child(3) { animation-delay: 0.22s; }
+    .revealed-content.open .photo-card:nth-child(4) { animation-delay: 0.30s; }
+    .revealed-content.open .photo-card:nth-child(5) { animation-delay: 0.38s; }
+    .revealed-content.open .photo-card:nth-child(6) { animation-delay: 0.46s; }
+    .revealed-content.open .photo-card:nth-child(7) { animation-delay: 0.54s; }
+
+    @keyframes photoPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .photo-card:hover {
-      transform: translateY(-5px) scale(1.015);
+      transform: translateY(-6px) scale(1.02);
       border-color: var(--rose);
-      box-shadow: 0 14px 28px rgba(255, 126, 182, 0.22);
+      box-shadow: 0 14px 28px rgba(255, 126, 182, 0.24);
     }
 
     .photo-card img {
@@ -374,7 +399,6 @@
       margin-top: auto;
     }
 
-    /* نافذة تكبير الصورة */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -452,24 +476,23 @@
 
       <div class="badge">21st Birthday • Holiday Edition</div>
       <h1>Happy 21st Birthday, Salma!</h1>
-      <p class="subtitle">A festive little surprise with a live countdown, music toggle, opening effect, and seven favorite memories.</p>
+      <p class="subtitle">A festive little surprise with a countdown to 00:00, auto music, animated photos, and seven favorite memories.</p>
 
-      <div class="countdown-box" aria-label="Countdown">
-        <div class="time-unit"><span class="time-num" id="cd-days">00</span><span class="time-label">Days</span></div>
+      <div class="countdown-box" aria-label="Countdown to midnight">
         <div class="time-unit"><span class="time-num" id="cd-hours">00</span><span class="time-label">Hours</span></div>
         <div class="time-unit"><span class="time-num" id="cd-mins">00</span><span class="time-label">Minutes</span></div>
         <div class="time-unit"><span class="time-num" id="cd-secs">00</span><span class="time-label">Seconds</span></div>
       </div>
-      <div class="countdown-status" id="cd-status">Counting from current time to 27 December 2027</div>
+      <div class="countdown-status" id="cd-status">Counting down to 00:00</div>
 
       <div class="cta-row">
         <button class="btn btn-primary" id="openSurpriseBtn" type="button">Open Surprise</button>
-        <button class="btn btn-secondary" id="musicBtn" type="button">Play Music</button>
+        <button class="btn btn-secondary" id="musicBtn" type="button">Pause Music</button>
       </div>
     </section>
 
     <div class="envelope-gate" id="envelopeGate">
-      <p class="subtitle" style="margin-bottom: 14px;">Press <strong>Open Surprise</strong> above to unwrap Salma's birthday note and photo gallery.</p>
+      <p class="subtitle" style="margin-bottom: 14px;">Press <strong>Open Surprise</strong> above to unwrap Salma's birthday note and animated photo gallery.</p>
     </div>
 
     <div class="revealed-content" id="revealedContent">
@@ -530,35 +553,120 @@
   </div>
 
   <script>
-    const TARGET_DATE = new Date("2027-12-27T00:00:00").getTime();
+    // العدّاد يبدأ من الوقت الحالي ويعدّ إلى 00:00 (منتصف الليل القادم)
+    function getNextMidnight() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0).getTime();
+    }
+
+    let nextMidnight = getNextMidnight();
     const cdStatus = document.getElementById("cd-status");
 
     function updateCountdown() {
       const now = Date.now();
-      const diff = TARGET_DATE - now;
+      let diff = nextMidnight - now;
 
       if (diff <= 0) {
-        document.getElementById("cd-days").textContent = "00";
         document.getElementById("cd-hours").textContent = "00";
         document.getElementById("cd-mins").textContent = "00";
         document.getElementById("cd-secs").textContent = "00";
-        cdStatus.textContent = "00:00:00:00 — Today is the moment!";
+        cdStatus.textContent = "00:00 — Midnight reached!";
+        nextMidnight = getNextMidnight();
         return;
       }
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const hours = Math.floor(diff / (1000 * 60 * 60));
       const mins = Math.floor((diff / (1000 * 60)) % 60);
       const secs = Math.floor((diff / 1000) % 60);
 
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
       document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
       document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
       document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      cdStatus.textContent = `Counting down to 00:00 (${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")})`;
     }
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // موسيقى تلقائية
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+    let userPaused = false;
+    const musicBtn = document.getElementById("musicBtn");
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+    let noteIndex = 0;
+
+    function playTone(freq) {
+      if (!audioCtx || audioCtx.state !== "running") return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.42);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.45);
+    }
+
+    function startMusic() {
+      if (userPaused) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+
+      const beginLoop = () => {
+        if (isPlaying || userPaused) return;
+        isPlaying = true;
+        musicBtn.textContent = "Pause Music";
+        playTone(notes[noteIndex % notes.length]);
+        noteIndex++;
+        clearInterval(musicTimer);
+        musicTimer = setInterval(() => {
+          playTone(notes[noteIndex % notes.length]);
+          noteIndex++;
+        }, 460);
+      };
+
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().then(beginLoop).catch(() => {
+          musicBtn.textContent = "Play Music";
+        });
+      } else {
+        beginLoop();
+      }
+    }
+
+    function stopMusic(byUser = false) {
+      if (byUser) userPaused = true;
+      isPlaying = false;
+      musicBtn.textContent = "Play Music";
+      clearInterval(musicTimer);
+    }
+
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        stopMusic(true);
+      } else {
+        userPaused = false;
+        startMusic();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      startMusic();
+    });
+
+    ["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+      document.addEventListener(evt, () => {
+        if (!isPlaying && !userPaused) {
+          startMusic();
+        }
+      }, { once: true, passive: true });
+    });
 
     // تفاعل الأرنب
     const bunnyBtn = document.getElementById("bunnyBtn");
@@ -575,55 +683,7 @@
       spawnBurst(window.innerWidth / 2, 160, 18);
     });
 
-    // موسيقى لطيفة عبر Web Audio API
-    let audioCtx = null;
-    let musicTimer = null;
-    let isPlaying = false;
-    const musicBtn = document.getElementById("musicBtn");
-    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
-    let noteIndex = 0;
-
-    function playTone(freq) {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.42);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.45);
-    }
-
-    function startMusic() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      isPlaying = true;
-      musicBtn.textContent = "Pause Music";
-      playTone(notes[noteIndex % notes.length]);
-      noteIndex++;
-      musicTimer = setInterval(() => {
-        playTone(notes[noteIndex % notes.length]);
-        noteIndex++;
-      }, 460);
-    }
-
-    function stopMusic() {
-      isPlaying = false;
-      musicBtn.textContent = "Play Music";
-      clearInterval(musicTimer);
-    }
-
-    musicBtn.addEventListener("click", () => {
-      if (isPlaying) stopMusic();
-      else startMusic();
-    });
-
-    // طريقة الفتح + تأثير قصاصات
+    // طريقة الفتح + ظهور الصور بأنيميشن
     const openBtn = document.getElementById("openSurpriseBtn");
     const gate = document.getElementById("envelopeGate");
     const revealed = document.getElementById("revealedContent");
@@ -632,7 +692,7 @@
       revealed.classList.add("open");
       gate.style.display = "none";
       openBtn.textContent = "Surprise Opened!";
-      if (!isPlaying) startMusic();
+      if (!isPlaying && !userPaused) startMusic();
       spawnBurst(window.innerWidth / 2, window.innerHeight / 2.5, 45);
       revealed.scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -653,13 +713,12 @@
       });
     });
 
-    closeLightbox.addEventListener("click", () => lightbox.classLi
-                                       closeLightbox.addEventListener("click", () => lightbox.classList.remove("active"));
+    closeLightbox.addEventListener("click", () => lightbox.classList.remove("active"));
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) lightbox.classList.remove("active");
     });
 
-    // ثلج + قصاصات احتفالية على نفس الـ Canvas
+    // ثلج + قصاصات احتفالية
     const canvas = document.getElementById("snow-canvas");
     const ctx = canvas.getContext("2d");
     let flakes = [];
