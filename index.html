@@ -37,7 +37,7 @@
       line-height: 1.7;
     }
 
-    #snow-canvas {
+    #fx-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -115,7 +115,6 @@
       border-radius: 28px;
       backdrop-filter: blur(12px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .hero.hidden-stage {
@@ -210,13 +209,19 @@
       gap: 8px;
     }
 
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, var(--rose), #ff5983);
       color: #fff;
       box-shadow: 0 10px 25px rgba(255, 126, 182, 0.35);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       transform: translateY(-2px);
     }
 
@@ -226,12 +231,11 @@
       border: 1px solid var(--glass-border);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       transform: translateY(-2px);
       background: rgba(255, 255, 255, 0.2);
     }
 
-    /* الظرف المقفول بقلب */
     .envelope-section {
       margin-top: 34px;
       display: flex;
@@ -256,7 +260,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.4s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
       user-select: none;
       overflow: hidden;
     }
@@ -315,7 +319,6 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
-    /* الورقة التي تخرج من الظرف بأنيميشن */
     .paper-sheet {
       display: none;
       margin-top: 24px;
@@ -342,18 +345,9 @@
     }
 
     @keyframes paperSlideOut {
-      0% {
-        opacity: 0;
-        transform: translateY(44px) scale(0.92);
-      }
-      65% {
-        opacity: 1;
-        transform: translateY(-6px) scale(1.01);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(44px) scale(0.92); }
+      65% { opacity: 1; transform: translateY(-6px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .paper-italic-text {
@@ -376,9 +370,10 @@
       margin-top: 20px;
       display: flex;
       justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* كتاب تقليب الصور */
     .book-section {
       display: none;
       margin-top: 24px;
@@ -408,6 +403,289 @@
     .book-header h2 {
       font-size: clamp(1.5rem, 4vw, 2.2rem);
       color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .book-header p {
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      max-width: 480px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      margin: 0 auto 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14%;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--mint));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .book-stage {
+      perspective: 1400px;
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+
+    .book-page-card {
+      background: linear-gradient(160deg, rgba(255, 248, 252, 0.14), rgba(255, 126, 182, 0.08));
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .book-page-card.turning {
+      transform: rotateY(-105deg) scale(0.95);
+      opacity: 0.15;
+    }
+
+    .book-page-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .page-note {
+      margin-top: 10px;
+      font-style: italic;
+      color: var(--cream);
+      font-size: 0.98rem;
+    }
+
+    .page-meta {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      padding: 0 4px;
+    }
+
+    .page-counter {
+      color: var(--gold);
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .final-celebration {
+      display: none;
+      margin-top: 24px;
+      padding: 44px 24px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255, 126, 182, 0.18), rgba(142, 249, 208, 0.1));
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      animation: fadeUpFinal 0.8s ease forwards;
+    }
+
+    .final-celebration.show {
+      display: block;
+    }
+
+    @keyframes fadeUpFinal {
+      from { opacity: 0; transform: translateY(26px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .dancing-bunny-svg {
+      width: 146px;
+      height: 160px;
+      margin: 0 auto 14px;
+      display: block;
+      animation: bunnyDance 1.05s infinite ease-in-out;
+      filter: drop-shadow(0 12px 24px rgba(255, 126, 182, 0.35));
+    }
+
+    @keyframes bunnyDance {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-14px) rotate(-8deg) scale(1.05); }
+      50% { transform: translateY(0) rotate(0deg) scale(0.98); }
+      75% { transform: translateY(-14px) rotate(8deg) scale(1.05); }
+    }
+
+    .dance-ear-l {
+      transform-origin: 42px 52px;
+      animation: earSwingL 1.05s infinite ease-in-out;
+    }
+
+    .dance-ear-r {
+      transform-origin: 78px 52px;
+      animation: earSwingR 1.05s infinite ease-in-out;
+    }
+
+    @keyframes earSwingL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+
+    @keyframes earSwingR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(16deg); }
+    }
+
+    .final-wish-title {
+      font-size: clamp(1.85rem, 5.2vw, 2.9rem);
+      font-weight: 800;
+      font-style: italic;
+      color: var(--gold);
+      text-shadow: 0 4px 20px rgba(255, 209, 102, 0.35);
+      margin-top: 6px;
+    }
+
+    .final-sub {
+      margin-top: 8px;
+      font-size: 0.96rem;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+
+  <div class="lights-bar" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <main class="container">
+    <section class="hero" id="heroSection">
+      <div class="badge">21st Birthday • Christmas & Winter Vibes</div>
+      <h1>Happy 21st Birthday, Salma!</h1>
+      <p class="subtitle">Tap the heart on the envelope to pull out the note and flip through the pages one by one.</p>
+
+      <div class="countdown-box" aria-label="Countdown to 00:00">
+        <div class="time-unit"><span class="time-num" id="cd-hours">00</span><span class="time-label">Hours</span></div>
+        <div class="time-unit"><span class="time-num" id="cd-mins">00</span><span class="time-label">Minutes</span></div>
+        <div class="time-unit"><span class="time-num" id="cd-secs">00</span><span class="time-label">Seconds</span></div>
+      </div>
+      <div class="countdown-status" id="cd-status">Counting down to 00:00</div>
+
+      <div class="cta-row">
+        <button class="btn btn-secondary" id="musicBtn" type="button">Pause Christmas Music</button>
+      </div>
+    </section>
+
+    <section class="envelope-section" id="envelopeSection">
+      <div class="envelope-card" id="heartEnvelope" role="button" tabindex="0" aria-label="Open envelope with heart">
+        <div class="heart-seal" aria-hidden="true">♥</div>
+        <div class="envelope-label" id="envelopeLabel">Tap the heart to open</div>
+      </div>
+
+      <div class="paper-sheet" id="paperSheet">
+        <div class="paper-italic-text">
+          <p>Happy 21st birthday, Salma! Wishing you warm winter days, bright moments, and every happiness ahead.</p>
+          <p>Turn each page below to see your memories one by one before the final surprise.</p>
+        </div>
+        <div class="paper-actions">
+          <button class="btn btn-primary" id="startPagesBtn" type="button">Start Memory Pages →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="book-section" id="bookSection">
+      <div class="book-header">
+        <h2>Salma's Memory Pages</h2>
+        <p>Flip each page to reveal the next one. Once finished, you can only return by refreshing the page.</p>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="book-stage">
+        <div class="book-page-card" id="bookPageCard">
+          <img id="bookPageImg" src="IMG-20250324-WA0009.jpg" alt="Salma memory page" />
+          <p class="page-note" id="bookPageNote">A sweet moment worth keeping.</p>
+          <div class="page-meta">
+            <span id="bookPageCaption">Memory 1</span>
+            <span class="page-counter" id="pageCounter">Page 1 / 7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" id="nextPageBtn" type="button">Flip Next Page →</button>
+        <button class="btn btn-secondary" id="musicBtnBook" type="button">Toggle Music</button>
+      </div>
+    </section>
+
+    <section class="final-celebration" id="finalCelebration">
+      <svg class="dancing-bunny-svg" viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="dance-ear-l">
+          <ellipse cx="42" cy="30" rx="11" ry="28" fill="#fff8f3" stroke="#ff7eb6" stroke-width="2.5"/>
+          <ellipse cx="42" cy="32" rx="5.5" ry="19" fill="#ffb3d4"/>
+        </g>
+        <g class="dance-ear-r">
+          <ellipse cx="78" cy="30" rx="11" ry="28" fill="#fff8f3" stroke="#ff7eb6" stroke-width="2.5"/>
+          <ellipse cx="78" cy="32" rx="5.5" ry="19" fill="#ffb3d4"/>
+        </g>
+        <ellipse cx="60" cy="76" rx="31" ry="27" fill="#fff8f3" stroke="#ff7eb6" stroke-width="2.5"/>
+        <circle cx="48" cy="72" r="4" fill="#28103a"/>
+        <circle cx="72" cy="72" r="4" fill="#28103a"/>
+        <circle cx="49.3" cy="70.7" r="1.4" fill="#fff"/>
+        <circle cx="73.3" cy="70.7" r="1.4" fill="#fff"/>
+        <ellipse cx="41" cy="80" rx="5.5" ry="3.5" fill="#ff9ac6" opacity="0.7"/>
+        <ellipse cx="79" cy="80" rx="5.5" ry="3.5" fill="#ff9ac6" opacity="0.7"/>
+        <polygon points="60,77 56,82 64,82" fill="#ff5d8f"/>
+        <path d="M53 85 Q60 92 67 85" stroke="#28103a" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+        <ellipse cx="60" cy="112" rx="22" ry="13" fill="#fff8f3" stroke="#ffd166" stroke-width="2.2"/>
+        <path d="M36 106 Q24 96 28 86" stroke="#fff8f3" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M84 106 Q96 96 92 86" stroke="#fff8f3" stroke-width="6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <p class="final-wish-title">Happy 21st Birthday, Salma!</p>
+      <p class="final-sub">Refresh the page if you want to view the photo pages again.</p>
+      <div class="paper-actions">
+        <button class="btn btn-secondary" id="musicBtnFinal" type="button">Toggle Music</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function getNextMidnight() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0).getTime();
+    }
+
+    let nextMidnight = getNextMidnight();
+    const cdStatus = document.getElementById("cd-status");
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = nextMidnight - now;
+
+      if (diff <= 0) {
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-mins").textContent = "00";
+        document.getElementById("cd-secs").textContent = "00";
+        cdStatus.textContent = "00:00";
+        nextMidnight = getNextMidnight();
+        return;
+      }
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padam);
       margin-bottom: 6px;
     }
 
