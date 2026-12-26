@@ -37,7 +37,7 @@
       line-height: 1.7;
     }
 
-    #fx-canvas {
+    #snow-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -115,10 +115,11 @@
       border-radius: 28px;
       backdrop-filter: blur(12px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    .hidden-stage {
-      display: none !important;
+    .hero.hidden-stage {
+      display: none;
     }
 
     .badge {
@@ -209,19 +210,13 @@
       gap: 8px;
     }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
     .btn-primary {
       background: linear-gradient(135deg, var(--rose), #ff5983);
       color: #fff;
       box-shadow: 0 10px 25px rgba(255, 126, 182, 0.35);
     }
 
-    .btn-primary:hover:not(:disabled) {
+    .btn-primary:hover {
       transform: translateY(-2px);
     }
 
@@ -231,16 +226,21 @@
       border: 1px solid var(--glass-border);
     }
 
-    .btn-secondary:hover:not(:disabled) {
+    .btn-secondary:hover {
       transform: translateY(-2px);
       background: rgba(255, 255, 255, 0.2);
     }
 
+    /* الظرف المقفول بقلب */
     .envelope-section {
       margin-top: 34px;
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    .envelope-section.hidden-stage {
+      display: none;
     }
 
     .envelope-card {
@@ -256,7 +256,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.4s ease;
       user-select: none;
       overflow: hidden;
     }
@@ -315,6 +315,7 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
+    /* الورقة التي تخرج من الظرف بأنيميشن */
     .paper-sheet {
       display: none;
       margin-top: 24px;
@@ -327,7 +328,7 @@
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
       opacity: 0;
       transform: translateY(36px) scale(0.94);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .paper-sheet.slide-out {
@@ -341,9 +342,18 @@
     }
 
     @keyframes paperSlideOut {
-      0% { opacity: 0; transform: translateY(44px) scale(0.92); }
-      65% { opacity: 1; transform: translateY(-6px) scale(1.01); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% {
+        opacity: 0;
+        transform: translateY(44px) scale(0.92);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .paper-italic-text {
@@ -366,15 +376,14 @@
       margin-top: 20px;
       display: flex;
       justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
     }
 
+    /* كتاب تقليب الصور */
     .book-section {
       display: none;
       margin-top: 24px;
       text-align: center;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .book-section.show {
@@ -405,24 +414,7 @@
     .book-header p {
       color: var(--text-soft);
       font-size: 0.96rem;
-      margin-bottom: 14px;
-    }
-
-    .progress-track {
-      max-width: 480px;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      margin: 0 auto 20px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 14%;
-      background: linear-gradient(90deg, var(--rose), var(--gold), var(--mint));
-      border-radius: 999px;
-      transition: width 0.45s ease;
+      margin-bottom: 20px;
     }
 
     .book-stage {
@@ -439,11 +431,11 @@
       box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
       transform-origin: left center;
       transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
 
     .book-page-card.turning {
-      transform: rotateY(-105deg) scale(0.95);
+      transform: rotateY(-108deg) scale(0.95);
       opacity: 0.15;
     }
 
@@ -455,20 +447,13 @@
       display: block;
     }
 
-    .page-note {
-      margin-top: 10px;
-      font-style: italic;
-      color: var(--cream);
-      font-size: 0.98rem;
-    }
-
     .page-meta {
-      margin-top: 10px;
+      margin-top: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       color: var(--text-soft);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       padding: 0 4px;
     }
 
@@ -478,6 +463,7 @@
       font-style: italic;
     }
 
+    /* مشهد النهاية: الأرنب الراقص وعبارة التهنئة */
     .final-celebration {
       display: none;
       margin-top: 24px;
@@ -553,7 +539,7 @@
   </style>
 </head>
 <body>
-  <canvas id="fx-canvas"></canvas>
+  <canvas id="snow-canvas"></canvas>
 
   <div class="lights-bar" aria-hidden="true">
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -601,14 +587,9 @@
         <p>Flip each page to reveal the next one. Once finished, you can only return by refreshing the page.</p>
       </div>
 
-      <div class="progress-track" aria-hidden="true">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
       <div class="book-stage">
         <div class="book-page-card" id="bookPageCard">
           <img id="bookPageImg" src="IMG-20250324-WA0009.jpg" alt="Salma memory page" />
-          <p class="page-note" id="bookPageNote">A bright start full of warmth.</p>
           <div class="page-meta">
             <span id="bookPageCaption">Memory 1</span>
             <span class="page-counter" id="pageCounter">Page 1 / 7</span>
@@ -654,6 +635,7 @@
   </main>
 
   <script>
+    // Countdown from current time to 00:00
     function getNextMidnight() {
       const now = new Date();
       return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0).getTime();
@@ -682,12 +664,13 @@
       document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
       document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
       document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
-            cdStatus.textContent = `Time until 00:00: ${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      cdStatus.textContent = `Time until 00:00: ${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
+    // Christmas music via Web Audio API
     let audioCtx = null;
     let musicTimer = null;
     let isPlaying = false;
@@ -731,22 +714,6 @@
       gain.connect(audioCtx.destination);
       osc.start();
       osc.stop(audioCtx.currentTime + note.d / 1000 + 0.02);
-    }
-
-    function playFlipChime() {
-      if (!audioCtx || audioCtx.state !== "running") return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(540, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(760, audioCtx.currentTime + 0.12);
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0005, audioCtx.currentTime + 0.14);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.15);
     }
 
     function scheduleNextChristmasNote() {
@@ -806,6 +773,7 @@
       }, { once: true, passive: true });
     });
 
+    // Flow: Envelope -> Animated paper -> Paper disappears & Page 1 appears -> Flip pages one by one -> Everything disappears & Dancing bunny + wish appears
     const heroSection = document.getElementById("heroSection");
     const envelopeSection = document.getElementById("envelopeSection");
     const heartEnvelope = document.getElementById("heartEnvelope");
@@ -816,21 +784,19 @@
     const bookSection = document.getElementById("bookSection");
     const bookPageCard = document.getElementById("bookPageCard");
     const bookPageImg = document.getElementById("bookPageImg");
-    const bookPageNote = document.getElementById("bookPageNote");
     const bookPageCaption = document.getElementById("bookPageCaption");
     const pageCounter = document.getElementById("pageCounter");
-    const progressFill = document.getElementById("progressFill");
     const nextPageBtn = document.getElementById("nextPageBtn");
     const finalCelebration = document.getElementById("finalCelebration");
 
     const pages = [
-      { src: "IMG-20250324-WA0009.jpg", caption: "Memory 1", note: "A bright start full of warmth." },
-      { src: "IMG-20250503-WA0012.jpg", caption: "Memory 2", note: "Smiling through every season." },
-      { src: "IMG_20241220_190634.jpg", caption: "Memory 3", note: "Cozy winter memories to cherish." },
-      { src: "IMG_20250706_204237.jpg", caption: "Memory 4", note: "Sunny days and happy moments." },
-      { src: "IMG_20251115_183640.jpg", caption: "Memory 5", note: "Growing brighter with every step." },
-      { src: "IMG_20251218_130808.jpg", caption: "Memory 6", note: "Almost at the grand finale." },
-      { src: "Screenshot_20250522-012939-1.png", caption: "Memory 7", note: "One last page before the celebration." }
+      { src: "IMG-20250324-WA0009.jpg", caption: "Memory 1" },
+      { src: "IMG-20250503-WA0012.jpg", caption: "Memory 2" },
+      { src: "IMG_20241220_190634.jpg", caption: "Memory 3" },
+      { src: "IMG_20250706_204237.jpg", caption: "Memory 4" },
+      { src: "IMG_20251115_183640.jpg", caption: "Memory 5" },
+      { src: "IMG_20251218_130808.jpg", caption: "Memory 6" },
+      { src: "Screenshot_20250522-012939-1.png", caption: "Memory 7" }
     ];
 
     let envelopeOpened = false;
@@ -842,13 +808,112 @@
       const p = pages[index];
       bookPageImg.src = p.src;
       bookPageCaption.textContent = p.caption;
-      bookPageNote.textContent = p.note;
-      pageCounter.textContent = `Page ${index + 1} /${pages.length}`;
-      progressFill.style.width = `${Math.round(((index + 1) / pages.length) * 100)}\%`; nextPageBtn.textContent = index === pages.length - 1 ? "Finish Pages →" : "Flip Next Page →"; }  function openEnvelope() { if (envelopeOpened) return; envelopeOpened = true; heartEnvelope.classList.add("opened"); envelopeLabel.textContent = "Opened ♥"; if (!isPlaying && !userPaused) startChristmasMusic(); playFlipChime(); spawnBurst(window.innerWidth / 2, heartEnvelope.getBoundingClientRect().top + 70, 38);  setTimeout(() => { paperSheet.classList.add("slide-out"); paperSheet.scrollIntoView({ behavior: "smooth", block: "center" }); }, 320); }  heartEnvelope.addEventListener("click", openEnvelope); heartEnvelope.addEventListener("keydown", (e) => { if (e.key === "Enter" \vert{}\vert{} e.key === " ") { e.preventDefault(); openEnvelope(); } });  startPagesBtn.addEventListener("click", () => { if (photosFinished) return; startPagesBtn.disabled = true; playFlipChime(); paperSheet.classList.add("fade-away"); setTimeout(() => { paperSheet.style.display = "none"; currentPage = 0; renderPage(0); bookSection.classList.add("show"); bookSection.scrollIntoView({ behavior: "smooth", block: "center" }); }, 360); });  nextPageBtn.addEventListener("click", () => { if (isFlipping \vert{}\vert{} photosFinished) return; isFlipping = true; nextPageBtn.disabled = true; playFlipChime(); bookPageCard.classList.add("turning");  setTimeout(() => { if (currentPage < pages.length - 1) { currentPage += 1; renderPage(currentPage); bookPageCard.classList.remove("turning"); nextPageBtn.disabled = false; isFlipping = false; } else { photosFinished = true; bookSection.classList.add("fade-away"); heroSection.classList.add("hidden-stage"); envelopeSection.classList.add("hidden-stage");  setTimeout(() => { bookSection.classList.remove("show"); bookSection.classList.add("locked"); finalCelebration.classList.add("show"); spawnBurst(window.innerWidth / 2, window.innerHeight / 2.6, 60); window.scrollTo({ top: 0, behavior: "smooth" }); isFlipping = false; }, 380); } }, 360); });  const canvas = document.getElementById("fx-canvas"); const ctx = canvas.getContext("2d"); let flakes = []; let stars = []; let bursts = []; const burstColors = ["#ff7eb6", "#ffd166", "#8ef9d0", "#fff8f3"];  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }  function createParticles() { flakes = Array.from({ length: 65 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.5 + 1, d: Math.random() * 1.2 + 0.4 })); stars = Array.from({ length: 30 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.8 + 0.6, phase: Math.random() * Math.PI * 2 })); }  function spawnBurst(x, y, count) { for (let i = 0; i < count; i++) { const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3; const speed = Math.random() * 4.5 + 1.5; bursts.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1.5, size: Math.random() * 6 + 4, color: burstColors[i \% burstColors.length], life: 65 }); } }  function draw() { ctx.clearRect(0, 0, canvas.width, canvas.height);  for (const s of stars) { s.phase += 0.03; const alpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(s.phase)); ctx.fillStyle = `rgba(255, 209, 102, ${alpha.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+      pageCounter.textContent = `Page ${index + 1} / ${pages.length}`;
+      nextPageBtn.textContent = index === pages.length - 1 ? "Finish Pages →" : "Flip Next Page →";
+    }
+
+    function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      heartEnvelope.classList.add("opened");
+      envelopeLabel.textContent = "Opened ♥";
+      if (!isPlaying && !userPaused) startChristmasMusic();
+      spawnBurst(window.innerWidth / 2, heartEnvelope.getBoundingClientRect().top + 70, 38);
+
+      setTimeout(() => {
+        paperSheet.classList.add("slide-out");
+        paperSheet.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 320);
+    }
+
+    heartEnvelope.addEventListener("click", openEnvelope);
+    heartEnvelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
       }
+    });
+
+    startPagesBtn.addEventListener("click", () => {
+      if (photosFinished) return;
+      paperSheet.classList.add("fade-away");
+      setTimeout(() => {
+        paperSheet.style.display = "none";
+        renderPage(0);
+        bookSection.classList.add("show");
+        bookSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 360);
+    });
+
+    nextPageBtn.addEventListener("click", () => {
+      if (isFlipping || photosFinished) return;
+      isFlipping = true;
+      bookPageCard.classList.add("turning");
+
+      setTimeout(() => {
+        if (currentPage < pages.length - 1) {
+          currentPage++;
+          renderPage(currentPage);
+          bookPageCard.classList.remove("turning");
+          isFlipping = false;
+        } else {
+          // Lock photos until refresh and hide previous sections so only dancing bunny + wish remains
+          photosFinished = true;
+          bookSection.classList.add("fade-away");
+          heroSection.classList.add("hidden-stage");
+          envelopeSection.classList.add("hidden-stage");
+
+          setTimeout(() => {
+            bookSection.classList.remove("show");
+            bookSection.classList.add("locked");
+            finalCelebration.classList.add("show");
+            spawnBurst(window.innerWidth / 2, window.innerHeight / 2.6, 55);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            isFlipping = false;
+          }, 380);
+        }
+      }, 360);
+    });
+
+    // Snow + confetti
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+    let bursts = [];
+    const burstColors = ["#ff7eb6", "#ffd166", "#8ef9d0", "#fff8f3"];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createFlakes() {
+      flakes = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.5 + 1,
+        d: Math.random() * 1.2 + 0.4
+      }));
+    }
+
+    function spawnBurst(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+        const speed = Math.random() * 4.5 + 1.5;
+        bursts.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: Math.random() * 6 + 4,
+          color: burstColors[i % burstColors.length],
+          life: 65
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       ctx.fillStyle = "rgba(255, 248, 252, 0.78)";
       ctx.beginPath();
@@ -880,11 +945,11 @@
     }
 
     resize();
-    createParticles();
+    createFlakes();
     draw();
     window.addEventListener("resize", () => {
       resize();
-      createParticles();
+      createFlakes();
     });
   </script>
 </body>
