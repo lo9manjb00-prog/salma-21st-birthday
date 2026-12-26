@@ -115,6 +115,11 @@
       border-radius: 28px;
       backdrop-filter: blur(12px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .hero.hidden-stage {
+      display: none;
     }
 
     .badge {
@@ -234,6 +239,10 @@
       align-items: center;
     }
 
+    .envelope-section.hidden-stage {
+      display: none;
+    }
+
     .envelope-card {
       position: relative;
       width: min(360px, 100%);
@@ -247,7 +256,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.4s ease;
       user-select: none;
       overflow: hidden;
     }
@@ -291,12 +300,6 @@
       animation: heartBeat 1.5s infinite ease-in-out;
     }
 
-    .envelope-card.opened .heart-seal {
-      animation: none;
-      transform: scale(0.88);
-      opacity: 0.85;
-    }
-
     @keyframes heartBeat {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.13); }
@@ -312,56 +315,94 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
-    /* رسالة التهنئة بخط مائل */
-    .letter-box {
+    /* الورقة التي تخرج من الظرف بأنيميشن */
+    .paper-sheet {
       display: none;
       margin-top: 24px;
-      width: 100%;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
+      width: min(640px, 100%);
+      background: linear-gradient(160deg, rgba(255, 248, 252, 0.16), rgba(255, 209, 102, 0.08));
+      border: 1px solid rgba(255, 224, 238, 0.35);
+      border-radius: 22px;
       padding: 28px 24px;
       backdrop-filter: blur(12px);
-      animation: letterReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(36px) scale(0.94);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    .letter-box.show {
+    .paper-sheet.slide-out {
       display: block;
+      animation: paperSlideOut 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes letterReveal {
-      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+    .paper-sheet.fade-away {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.95);
     }
 
-    .letter-italic {
+    @keyframes paperSlideOut {
+      0% {
+        opacity: 0;
+        transform: translateY(44px) scale(0.92);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .paper-italic-text {
       font-style: italic;
-      font-size: 1.15rem;
+      font-size: 1.16rem;
       color: var(--cream);
+      text-align: center;
     }
 
-    .letter-italic p {
-      margin-bottom: 12px;
+    .paper-italic-text p {
+      margin-bottom: 14px;
     }
 
-    .letter-italic p:last-child {
+    .paper-italic-text p:last-child {
       margin-bottom: 0;
+      color: var(--gold);
+    }
+
+    .paper-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
     }
 
     /* كتاب تقليب الصور */
     .book-section {
       display: none;
-      margin-top: 42px;
+      margin-top: 24px;
       text-align: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .book-section.show {
       display: block;
-      animation: letterReveal 0.6s ease forwards;
+      animation: bookEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .book-section.fade-away {
+      opacity: 0;
+      transform: scale(0.95);
     }
 
     .book-section.locked {
       display: none !important;
+    }
+
+    @keyframes bookEnter {
+      0% { opacity: 0; transform: translateY(22px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .book-header h2 {
@@ -394,7 +435,7 @@
     }
 
     .book-page-card.turning {
-      transform: rotateY(-105deg) scale(0.96);
+      transform: rotateY(-108deg) scale(0.95);
       opacity: 0.15;
     }
 
@@ -422,17 +463,17 @@
       font-style: italic;
     }
 
-    /* الأرنب الراقص وعبارة النهاية */
+    /* مشهد النهاية: الأرنب الراقص وعبارة التهنئة */
     .final-celebration {
       display: none;
-      margin-top: 44px;
-      padding: 38px 24px;
+      margin-top: 24px;
+      padding: 44px 24px;
       text-align: center;
-      background: linear-gradient(145deg, rgba(255, 126, 182, 0.16), rgba(142, 249, 208, 0.1));
+      background: linear-gradient(145deg, rgba(255, 126, 182, 0.18), rgba(142, 249, 208, 0.1));
       border: 1px solid var(--glass-border);
       border-radius: 28px;
       backdrop-filter: blur(12px);
-      animation: fadeUpFinal 0.75s ease forwards;
+      animation: fadeUpFinal 0.8s ease forwards;
     }
 
     .final-celebration.show {
@@ -440,13 +481,13 @@
     }
 
     @keyframes fadeUpFinal {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(26px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .dancing-bunny-svg {
-      width: 140px;
-      height: 154px;
+      width: 146px;
+      height: 160px;
       margin: 0 auto 14px;
       display: block;
       animation: bunnyDance 1.05s infinite ease-in-out;
@@ -455,9 +496,9 @@
 
     @keyframes bunnyDance {
       0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-      25% { transform: translateY(-13px) rotate(-8deg) scale(1.04); }
+      25% { transform: translateY(-14px) rotate(-8deg) scale(1.05); }
       50% { transform: translateY(0) rotate(0deg) scale(0.98); }
-      75% { transform: translateY(-13px) rotate(8deg) scale(1.04); }
+      75% { transform: translateY(-14px) rotate(8deg) scale(1.05); }
     }
 
     .dance-ear-l {
@@ -480,18 +521,18 @@
       50% { transform: rotate(16deg); }
     }
 
-    .final-new-year-wish {
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
+    .final-wish-title {
+      font-size: clamp(1.85rem, 5.2vw, 2.9rem);
       font-weight: 800;
       font-style: italic;
       color: var(--gold);
-      text-shadow: 0 4px 20px rgba(255, 209, 102, 0.32);
+      text-shadow: 0 4px 20px rgba(255, 209, 102, 0.35);
       margin-top: 6px;
     }
 
-    .refresh-note {
-      margin-top: 10px;
-      font-size: 0.9rem;
+    .final-sub {
+      margin-top: 8px;
+      font-size: 0.96rem;
       color: var(--text-soft);
       font-style: italic;
     }
@@ -506,10 +547,10 @@
   </div>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero" id="heroSection">
       <div class="badge">21st Birthday • Christmas & Winter Vibes</div>
       <h1>Happy 21st Birthday, Salma!</h1>
-      <p class="subtitle">Tap the heart on the envelope to read your note and flip through the photo pages one by one.</p>
+      <p class="subtitle">Tap the heart on the envelope to pull out the note and flip through the pages one by one.</p>
 
       <div class="countdown-box" aria-label="Countdown to 00:00">
         <div class="time-unit"><span class="time-num" id="cd-hours">00</span><span class="time-label">Hours</span></div>
@@ -523,16 +564,19 @@
       </div>
     </section>
 
-    <section class="envelope-section">
+    <section class="envelope-section" id="envelopeSection">
       <div class="envelope-card" id="heartEnvelope" role="button" tabindex="0" aria-label="Open envelope with heart">
         <div class="heart-seal" aria-hidden="true">♥</div>
         <div class="envelope-label" id="envelopeLabel">Tap the heart to open</div>
       </div>
 
-      <div class="letter-box" id="letterBox">
-        <div class="letter-italic">
+      <div class="paper-sheet" id="paperSheet">
+        <div class="paper-italic-text">
           <p>Happy 21st birthday, Salma! Wishing you warm winter days, bright moments, and every happiness ahead.</p>
           <p>Turn each page below to see your memories one by one before the final surprise.</p>
+        </div>
+        <div class="paper-actions">
+          <button class="btn btn-primary" id="startPagesBtn" type="button">Start Memory Pages →</button>
         </div>
       </div>
     </section>
@@ -540,7 +584,7 @@
     <section class="book-section" id="bookSection">
       <div class="book-header">
         <h2>Salma's Memory Pages</h2>
-        <p>Flip through each page forward — once finished, you can only return to photos by refreshing the page.</p>
+        <p>Flip each page to reveal the next one. Once finished, you can only return by refreshing the page.</p>
       </div>
 
       <div class="book-stage">
@@ -555,6 +599,7 @@
 
       <div class="cta-row">
         <button class="btn btn-primary" id="nextPageBtn" type="button">Flip Next Page →</button>
+        <button class="btn btn-secondary" id="musicBtnBook" type="button">Toggle Music</button>
       </div>
     </section>
 
@@ -581,8 +626,11 @@
         <path d="M36 106 Q24 96 28 86" stroke="#fff8f3" stroke-width="6" stroke-linecap="round" fill="none"/>
         <path d="M84 106 Q96 96 92 86" stroke="#fff8f3" stroke-width="6" stroke-linecap="round" fill="none"/>
       </svg>
-      <p class="final-new-year-wish">Happy New Year, Salma!</p>
-      <p class="refresh-note">Refresh the page if you want to view the photo pages again.</p>
+      <p class="final-wish-title">Happy 21st Birthday, Salma!</p>
+      <p class="final-sub">Refresh the page if you want to view the photo pages again.</p>
+      <div class="paper-actions">
+        <button class="btn btn-secondary" id="musicBtnFinal" type="button">Toggle Music</button>
+      </div>
     </section>
   </main>
 
@@ -627,7 +675,11 @@
     let musicTimer = null;
     let isPlaying = false;
     let userPaused = false;
-    const musicBtn = document.getElementById("musicBtn");
+    const musicButtons = [
+      document.getElementById("musicBtn"),
+      document.getElementById("musicBtnBook"),
+      document.getElementById("musicBtnFinal")
+        ].filter(Boolean);
 
     const christmasMelody = [
       { f: 659.25, d: 340 }, { f: 659.25, d: 340 }, { f: 659.25, d: 620 },
@@ -638,6 +690,16 @@
       { f: 783.99, d: 340 }, { f: 783.99, d: 340 }, { f: 698.46, d: 340 }, { f: 587.33, d: 340 }, { f: 523.25, d: 780 }
     ];
     let stepIdx = 0;
+
+    function syncMusicLabels() {
+      musicButtons.forEach((btn) => {
+        if (btn.id === "musicBtn") {
+          btn.textContent = isPlaying ? "Pause Christmas Music" : "Play Christmas Music";
+        } else {
+          btn.textContent = isPlaying ? "Pause Music" : "Play Music";
+        }
+      });
+    }
 
     function playBellNote(note) {
       if (!audioCtx || audioCtx.state !== "running") return;
@@ -670,15 +732,13 @@
       const run = () => {
         if (isPlaying || userPaused) return;
         isPlaying = true;
-        musicBtn.textContent = "Pause Christmas Music";
+        syncMusicLabels();
         clearTimeout(musicTimer);
         scheduleNextChristmasNote();
       };
 
       if (audioCtx.state === "suspended") {
-        audioCtx.resume().then(run).catch(() => {
-          musicBtn.textContent = "Play Christmas Music";
-        });
+        audioCtx.resume().then(run).catch(syncMusicLabels);
       } else {
         run();
       }
@@ -687,20 +747,23 @@
     function stopChristmasMusic(byUser = false) {
       if (byUser) userPaused = true;
       isPlaying = false;
-      musicBtn.textContent = "Play Christmas Music";
+      syncMusicLabels();
       clearTimeout(musicTimer);
     }
 
-    musicBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (isPlaying) stopChristmasMusic(true);
-      else {
-        userPaused = false;
-        startChristmasMusic();
-      }
+    musicButtons.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (isPlaying) stopChristmasMusic(true);
+        else {
+          userPaused = false;
+          startChristmasMusic();
+        }
+      });
     });
 
     window.addEventListener("DOMContentLoaded", () => {
+      syncMusicLabels();
       startChristmasMusic();
     });
 
@@ -710,10 +773,14 @@
       }, { once: true, passive: true });
     });
 
-    // Envelope with heart -> italic letter -> book page flipping -> dancing bunny & Happy New Year, Salma!
+    // Flow: Envelope -> Animated paper -> Paper disappears & Page 1 appears -> Flip pages one by one -> Everything disappears & Dancing bunny + wish appears
+    const heroSection = document.getElementById("heroSection");
+    const envelopeSection = document.getElementById("envelopeSection");
     const heartEnvelope = document.getElementById("heartEnvelope");
     const envelopeLabel = document.getElementById("envelopeLabel");
-    const letterBox = document.getElementById("letterBox");
+    const paperSheet = document.getElementById("paperSheet");
+    const startPagesBtn = document.getElementById("startPagesBtn");
+
     const bookSection = document.getElementById("bookSection");
     const bookPageCard = document.getElementById("bookPageCard");
     const bookPageImg = document.getElementById("bookPageImg");
@@ -749,21 +816,14 @@
       if (envelopeOpened) return;
       envelopeOpened = true;
       heartEnvelope.classList.add("opened");
-      envelopeLabel.textContent = "Envelope Opened ♥";
+      envelopeLabel.textContent = "Opened ♥";
       if (!isPlaying && !userPaused) startChristmasMusic();
-      spawnBurst(window.innerWidth / 2, heartEnvelope.getBoundingClientRect().top + 80, 40);
+      spawnBurst(window.innerWidth / 2, heartEnvelope.getBoundingClientRect().top + 70, 38);
 
       setTimeout(() => {
-        letterBox.classList.add("show");
-        letterBox.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 400);
-
-      setTimeout(() => {
-        if (!photosFinished) {
-          renderPage(0);
-          bookSection.classList.add("show");
-        }
-      }, 950);
+        paperSheet.classList.add("slide-out");
+        paperSheet.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 320);
     }
 
     heartEnvelope.addEventListener("click", openEnvelope);
@@ -772,6 +832,17 @@
         e.preventDefault();
         openEnvelope();
       }
+    });
+
+    startPagesBtn.addEventListener("click", () => {
+      if (photosFinished) return;
+      paperSheet.classList.add("fade-away");
+      setTimeout(() => {
+        paperSheet.style.display = "none";
+        renderPage(0);
+        bookSection.classList.add("show");
+        bookSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 360);
     });
 
     nextPageBtn.addEventListener("click", () => {
@@ -786,14 +857,20 @@
           bookPageCard.classList.remove("turning");
           isFlipping = false;
         } else {
-          // Finished all pages: lock photo book until page refresh and reveal dancing bunny + Happy New Year, Salma!
+          // Lock photos until refresh and hide previous sections so only dancing bunny + wish remains
           photosFinished = true;
-          bookSection.classList.remove("show");
-          bookSection.classList.add("locked");
-          finalCelebration.classList.add("show");
-          spawnBurst(window.innerWidth / 2, finalCelebration.getBoundingClientRect().top + 80, 55);
-          finalCelebration.scrollIntoView({ behavior: "smooth", block: "center" });
-          isFlipping = false;
+          bookSection.classList.add("fade-away");
+          heroSection.classList.add("hidden-stage");
+          envelopeSection.classList.add("hidden-stage");
+
+          setTimeout(() => {
+            bookSection.classList.remove("show");
+            bookSection.classList.add("locked");
+            finalCelebration.classList.add("show");
+            spawnBurst(window.innerWidth / 2, window.innerHeight / 2.6, 55);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            isFlipping = false;
+          }, 380);
         }
       }, 360);
     });
