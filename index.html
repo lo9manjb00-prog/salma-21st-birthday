@@ -89,26 +89,10 @@
       border-radius: 50%;
     }
 
-    .bulb:nth-child(4n+1) {
-      background: var(--rose);
-      box-shadow: 0 0 14px var(--rose);
-      animation-delay: 0s;
-    }
-    .bulb:nth-child(4n+2) {
-      background: var(--gold);
-      box-shadow: 0 0 14px var(--gold);
-      animation-delay: 0.4s;
-    }
-    .bulb:nth-child(4n+3) {
-      background: var(--mint);
-      box-shadow: 0 0 14px var(--mint);
-      animation-delay: 0.8s;
-    }
-    .bulb:nth-child(4n) {
-      background: #ff5d8f;
-      box-shadow: 0 0 14px #ff5d8f;
-      animation-delay: 1.2s;
-    }
+    .bulb:nth-child(4n+1) { background: var(--rose); box-shadow: 0 0 14px var(--rose); animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: var(--gold); box-shadow: 0 0 14px var(--gold); animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: var(--mint); box-shadow: 0 0 14px var(--mint); animation-delay: 0.8s; }
+    .bulb:nth-child(4n) { background: #ff5d8f; box-shadow: 0 0 14px #ff5d8f; animation-delay: 1.2s; }
 
     @keyframes twinkle {
       0% { opacity: 0.45; transform: scale(0.95); }
@@ -125,12 +109,61 @@
 
     .hero {
       text-align: center;
-      padding: 36px 22px 48px;
+      padding: 36px 22px 44px;
       background: linear-gradient(145deg, rgba(255, 126, 182, 0.14), rgba(255, 209, 102, 0.08));
       border: 1px solid var(--glass-border);
       border-radius: 28px;
       backdrop-filter: blur(12px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .bunny-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .bunny-svg {
+      width: 112px;
+      height: 124px;
+      transition: transform 0.25s ease;
+      filter: drop-shadow(0 10px 18px rgba(255, 126, 182, 0.28));
+    }
+
+    .bunny-wrap:hover .bunny-svg {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .bunny-wrap.hop .bunny-svg {
+      animation: bunnyHop 0.55s ease;
+    }
+
+    @keyframes bunnyHop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-16px) scale(1.06); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .ear-left, .ear-right {
+      transform-origin: center 52px;
+      transition: transform 0.25s ease;
+    }
+
+    .bunny-wrap.hop .ear-left {
+      transform: rotate(-12deg);
+    }
+
+    .bunny-wrap.hop .ear-right {
+      transform: rotate(12deg);
+    }
+
+    .bunny-hint {
+      font-size: 0.82rem;
+      color: var(--mint);
+      margin-top: 2px;
     }
 
     .badge {
@@ -144,12 +177,11 @@
       color: var(--gold);
       font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.4px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-size: clamp(2.1rem, 6vw, 3.8rem);
       line-height: 1.15;
       background: linear-gradient(90deg, #fff8f3, var(--rose), var(--gold), var(--mint));
       -webkit-background-clip: text;
@@ -160,17 +192,44 @@
     }
 
     .subtitle {
-      font-size: clamp(1rem, 2.5vw, 1.22rem);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
       color: var(--text-soft);
       max-width: 680px;
-      margin: 0 auto 28px;
+      margin: 0 auto 24px;
+    }
+
+    .countdown-box {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      gap: 10px;
+      max-width: 460px;
+      margin: 0 auto 24px;
+    }
+
+    .time-unit {
+      background: rgba(20, 9, 30, 0.55);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 12px 8px;
+    }
+
+    .time-num {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .time-label {
+      font-size: 0.78rem;
+      color: var(--text-soft);
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .btn {
@@ -195,48 +254,64 @@
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 14px 30px rgba(255, 126, 182, 0.5);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--cream);
-      border: 1px solid var(--glass-border);
-    }
-
-    .btn-secondary:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .envelope-gate {
+      margin-top: 28px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .revealed-content {
+      display: none;
+      margin-top: 28px;
+      animation: fadeSlide 0.5s ease;
+    }
+
+    .revealed-content.open {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .section-title {
       text-align: center;
-      margin: 56px 0 24px;
+      margin: 44px 0 20px;
     }
 
     .section-title h2 {
-      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
       color: var(--cream);
       margin-bottom: 6px;
     }
 
     .section-title p {
       color: var(--text-soft);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     .card-box {
       background: var(--glass);
       border: 1px solid var(--glass-border);
       border-radius: 24px;
-      padding: 28px;
+      padding: 26px;
       backdrop-filter: blur(10px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
     }
 
     .letter-text p {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .letter-text p:last-child {
+      margin-bottom: 0;
     }
 
     .gallery {
@@ -278,61 +353,141 @@
 
   <main class="container">
     <section class="hero">
+      <div class="bunny-wrap" id="bunnyBtn" title="Tap the bunny">
+        <svg class="bunny-svg" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="ear-left">
+            <ellipse cx="42" cy="32" rx="11" ry="28" fill="#fff8f3" stroke="#ff7eb6" stroke-width="2.5"/>
+            <ellipse cx="42" cy="34" rx="5.5" ry="19" fill="#ffb3d4"/>
+          </g>
+          <g class="ear-right">
+            <ellipse cx="78" cy="32" rx="11" ry="28" fill="#fff8f3" stroke="#ff7eb6" stroke-width="2.5"/>
+            <ellipse cx="78" cy="34" rx="5.5" ry="19" fill="#ffb3d4"/>
+          </g>
+          <ellipse cx="60" cy="78" rx="31" ry="27" fill="#fff8f3" stroke="#ff7eb6" stroke-width="2.5"/>
+          <circle cx="48" cy="74" r="4" fill="#28103a"/>
+          <circle cx="72" cy="74" r="4" fill="#28103a"/>
+          <circle cx="49.3" cy="72.7" r="1.4" fill="#fff"/>
+          <circle cx="73.3" cy="72.7" r="1.4" fill="#fff"/>
+          <ellipse cx="41" cy="82" rx="5.5" ry="3.5" fill="#ff9ac6" opacity="0.65"/>
+          <ellipse cx="79" cy="82" rx="5.5" ry="3.5" fill="#ff9ac6" opacity="0.65"/>
+          <polygon points="60,79 56,84 64,84" fill="#ff5d8f"/>
+          <path d="M54 87 Q60 92 66 87" stroke="#28103a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <ellipse cx="60" cy="112" rx="22" ry="13" fill="#fff8f3" stroke="#ffd166" stroke-width="2.2"/>
+        </svg>
+        <span class="bunny-hint" id="bunnyText">Tap the bunny!</span>
+      </div>
+
       <div class="badge">21st Birthday • Holiday Edition</div>
       <h1>Happy 21st Birthday, Salma!</h1>
-      <p class="subtitle">Wishing you a warm, joyful holiday season and a bright new chapter ahead.</p>
+      <p class="subtitle">A festive little surprise with a countdown, an opening moment, and seven favorite memories.</p>
+
+      <div class="countdown-box" aria-label="Countdown">
+        <div class="time-unit"><span class="time-num" id="cd-days">00</span><span class="time-label">Days</span></div>
+        <div class="time-unit"><span class="time-num" id="cd-hours">00</span><span class="time-label">Hours</span></div>
+        <div class="time-unit"><span class="time-num" id="cd-mins">00</span><span class="time-label">Minutes</span></div>
+        <div class="time-unit"><span class="time-num" id="cd-secs">00</span><span class="time-label">Seconds</span></div>
+      </div>
+
       <div class="cta-row">
-        <a class="btn btn-primary" href="#letter">Read Birthday Note</a>
-        <a class="btn btn-secondary" href="#gallery">Photo Memories</a>
+        <button class="btn btn-primary" id="openSurpriseBtn" type="button">Open Surprise</button>
       </div>
     </section>
 
-    <div class="section-title" id="letter">
-      <h2>Birthday Wish</h2>
-      <p>A special note for your 21st</p>
-    </div>
-    <div class="card-box letter-text">
-      <p>Happy 21st birthday, Salma! May this season bring you peace, laughter, and exciting new milestones.</p>
-      <p>Here is to another year filled with good moments and memories worth keeping.</p>
+    <div class="envelope-gate" id="envelopeGate">
+      <p class="subtitle" style="margin-bottom: 14px;">Press <strong>Open Surprise</strong> above to unwrap Salma's birthday note and photo gallery.</p>
     </div>
 
-    <div class="section-title" id="gallery">
-      <h2>Memories</h2>
-      <p>Seven favorite moments</p>
-    </div>
-    <div class="gallery">
-      <figure class="photo-card">
-        <img src="IMG-20250324-WA0009.jpg" alt="Salma memory 1" />
-        <figcaption class="photo-caption">Memory 1</figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="IMG-20250503-WA0012.jpg" alt="Salma memory 2" />
-        <figcaption class="photo-caption">Memory 2</figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="IMG_20241220_190634.jpg" alt="Salma memory 3" />
-        <figcaption class="photo-caption">Memory 3</figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="IMG_20250706_204237.jpg" alt="Salma memory 4" />
-        <figcaption class="photo-caption">Memory 4</figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="IMG_20251115_183640.jpg" alt="Salma memory 5" />
-        <figcaption class="photo-caption">Memory 5</figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="IMG_20251218_130808.jpg" alt="Salma memory 6" />
-        <figcaption class="photo-caption">Memory 6</figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="Screenshot_20250522-012939-1.png" alt="Salma memory 7" />
-        <figcaption class="photo-caption">Memory 7</figcaption>
-      </figure>
+    <div class="revealed-content" id="revealedContent">
+      <div class="section-title" id="letter">
+        <h2>Birthday Note</h2>
+        <p>Warm wishes for your 21st</p>
+      </div>
+      <div class="card-box letter-text">
+        <p>Happy 21st birthday, Salma! Wishing you cozy holiday nights, bright mornings, and a year full of joy.</p>
+        <p>May everything you hope for this chapter come closer step by step.</p>
+      </div>
+
+      <div class="section-title" id="gallery">
+        <h2>Memories</h2>
+        <p>Seven special snapshots</p>
+      </div>
+      <div class="gallery">
+        <figure class="photo-card">
+          <img src="IMG-20250324-WA0009.jpg" alt="Salma memory 1" />
+          <figcaption class="photo-caption">Memory 1</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="IMG-20250503-WA0012.jpg" alt="Salma memory 2" />
+          <figcaption class="photo-caption">Memory 2</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="IMG_20241220_190634.jpg" alt="Salma memory 3" />
+          <figcaption class="photo-caption">Memory 3</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="IMG_20250706_204237.jpg" alt="Salma memory 4" />
+          <figcaption class="photo-caption">Memory 4</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="IMG_20251115_183640.jpg" alt="Salma memory 5" />
+          <figcaption class="photo-caption">Memory 5</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="IMG_20251218_130808.jpg" alt="Salma memory 6" />
+          <figcaption class="photo-caption">Memory 6</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="Screenshot_20250522-012939-1.png" alt="Salma memory 7" />
+          <figcaption class="photo-caption">Memory 7</figcaption>
+        </figure>
+      </div>
     </div>
   </main>
 
   <script>
+    const TARGET_DATE = new Date("2027-12-27T00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, TARGET_DATE - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const bunnyBtn = document.getElementById("bunnyBtn");
+    const bunnyText = document.getElementById("bunnyText");
+    const bunnyLines = ["Hop hop! Happy 21st!", "Merry & Bright for Salma!", "Tap again for a hop!"];
+    let hopCount = 0;
+
+    bunnyBtn.addEventListener("click", () => {
+      bunnyBtn.classList.remove("hop");
+      void bunnyBtn.offsetWidth;
+      bunnyBtn.classList.add("hop");
+      bunnyText.textContent = bunnyLines[hopCount % bunnyLines.length];
+      hopCount++;
+    });
+
+    const openBtn = document.getElementById("openSurpriseBtn");
+    const gate = document.getElementById("envelopeGate");
+    const revealed = document.getElementById("revealedContent");
+
+    openBtn.addEventListener("click", () => {
+      revealed.classList.add("open");
+      gate.style.display = "none";
+      openBtn.textContent = "Surprise Opened!";
+      revealed.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     const canvas = document.getElementById("snow-canvas");
     const ctx = canvas.getContext("2d");
     let flakes = [];
